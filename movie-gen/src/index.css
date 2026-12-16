@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-editorial: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+/* Теплий світлий фон у стилі кураторського журналу */
+.atelier-bg-light {
+  background-color: #F6F3EC;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(200, 157, 102, 0.11), transparent 42%),
+    radial-gradient(circle at 85% 78%, rgba(164, 126, 78, 0.08), transparent 48%);
+}
+
+/* Живе дихання темного кінозалу */
+@keyframes cinemaStageBreathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.04) translate3d(-1.2%, 1%, 0);
+  }
+}
+
+.cinema-stage-backdrop {
+  background:
+    radial-gradient(ellipse 65% 50% at 22% 18%, rgba(200, 157, 102, 0.09), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 80% 82%, rgba(88, 76, 122, 0.08), transparent 65%);
+  animation: cinemaStageBreathe 16s ease-in-out infinite;
+}
+
+/* Тонка зернистість кіноплівки */
+.cinema-film-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.65px, transparent 0.65px);
+  background-size: 3px 3px;
+}
+
+/* Плавний кіно-рух головного постера */
+@keyframes cinemaLiveFrame {
+  0%, 100% {
+    transform: scale(1.01) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.055) translate3d(-0.6%, -0.8%, 0);
+  }
+}
+
+.cinema-live-frame {
+  animation: cinemaLiveFrame 18s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-stage-backdrop,
+  .cinema-live-frame {
+    animation: none !important;
+  }
+}

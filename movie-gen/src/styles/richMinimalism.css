@@ -1,0 +1,224 @@
+:root {
+  --rm-bg: #0E0C0A;
+  --rm-surface: #151210;
+  --rm-surface-elevated: #1D1916;
+  --rm-ink: #F6F2EA;
+  --rm-ink-muted: #A8A094;
+  --rm-accent: #D4A36A;
+  --rm-accent-hover: #E0B37D;
+  --rm-accent-soft: rgba(212, 163, 106, 0.16);
+  --rm-hairline: rgba(246, 242, 234, 0.12);
+  --rm-hairline-accent: rgba(212, 163, 106, 0.45);
+}
+
+.rm-light {
+  --rm-bg: #F5F1E8;
+  --rm-surface: #FCFBF7;
+  --rm-surface-elevated: #EFE9DD;
+  --rm-ink: #161412;
+  --rm-ink-muted: #5E574E;
+  --rm-accent: #9E6E36;
+  --rm-accent-hover: #875C2A;
+  --rm-accent-soft: rgba(158, 110, 54, 0.15);
+  --rm-hairline: rgba(22, 20, 18, 0.12);
+  --rm-hairline-accent: rgba(158, 110, 54, 0.42);
+}
+
+/* Повноцінний мінімалістичний кінематографічний задній фон */
+.rm-cinema-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: #0E0C0A;
+}
+
+.rm-light .rm-cinema-bg {
+  background-color: #F5F1E8;
+}
+
+/* Головне тепле світло зверху-по-центру */
+.rm-cinema-bg__beam {
+  position: absolute;
+  top: -130px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1320px, 135vw);
+  height: 640px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(212, 163, 106, 0.28) 0%,
+    rgba(196, 142, 82, 0.12) 44%,
+    transparent 74%
+  );
+  filter: blur(42px);
+  transition: background 700ms ease;
+}
+
+.rm-light .rm-cinema-bg__beam {
+  background: radial-gradient(
+    ellipse at 50% 38%,
+    rgba(158, 110, 54, 0.22) 0%,
+    rgba(212, 163, 106, 0.09) 45%,
+    transparent 74%
+  );
+}
+
+/* Друге м'яке світіння в зоні рулетки */
+.rm-cinema-bg__horizon {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1080px, 115vw);
+  height: 480px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(212, 163, 106, 0.12) 0%,
+    transparent 72%
+  );
+  filter: blur(56px);
+}
+
+.rm-light .rm-cinema-bg__horizon {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(158, 110, 54, 0.09) 0%,
+    transparent 72%
+  );
+}
+
+/* Делікатна архітектурна сітка */
+.rm-cinema-bg__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(246, 242, 234, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(246, 242, 234, 0.055) 1px, transparent 1px);
+  background-size: 96px 96px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 74% at 50% 30%, #000 18%, transparent 86%);
+  mask-image: radial-gradient(ellipse 82% 74% at 50% 30%, #000 18%, transparent 86%);
+}
+
+.rm-light .rm-cinema-bg__grid {
+  background-image:
+    linear-gradient(to right, rgba(22, 20, 18, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(22, 20, 18, 0.06) 1px, transparent 1px);
+}
+
+/* Тонка фактура плівки */
+.rm-cinema-bg__grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background-image: radial-gradient(rgba(212, 163, 106, 0.11) 0.8px, transparent 0.8px);
+  background-size: 16px 16px;
+}
+
+.rm-light .rm-cinema-bg__grain {
+  background-image: radial-gradient(rgba(22, 20, 18, 0.07) 0.8px, transparent 0.8px);
+}
+
+/* М'яка віньєтка по краях */
+.rm-cinema-bg__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 88% 78% at 50% 35%,
+    transparent 48%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+}
+
+.rm-light .rm-cinema-bg__vignette {
+  background: radial-gradient(
+    ellipse 88% 78% at 50% 35%,
+    transparent 52%,
+    rgba(22, 20, 18, 0.07) 100%
+  );
+}
+
+.rm-card {
+  background: linear-gradient(180deg, rgba(28, 24, 21, 0.9) 0%, rgba(18, 15, 13, 0.92) 100%);
+  border: 1px solid rgba(246, 242, 234, 0.12);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 0 0 rgba(212, 163, 106, 0.12) inset,
+    0 24px 60px -24px rgba(0, 0, 0, 0.75);
+  transition:
+    border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-light .rm-card {
+  background: linear-gradient(180deg, rgba(252, 251, 247, 0.92) 0%, rgba(244, 239, 228, 0.92) 100%);
+  border: 1px solid rgba(22, 20, 18, 0.12);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    0 1px 0 0 rgba(255, 255, 255, 0.7) inset,
+    0 20px 48px -24px rgba(22, 20, 18, 0.18);
+}
+
+.rm-card:hover {
+  border-color: rgba(212, 163, 106, 0.45);
+}
+
+.rm-light .rm-card:hover {
+  border-color: rgba(158, 110, 54, 0.45);
+}
+
+.rm-btn-primary {
+  background-color: #D4A36A;
+  color: #0B0A09;
+  border: 1px solid #E0B37D;
+  font-weight: 500;
+  transition:
+    background-color 200ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-btn-primary:hover {
+  background-color: #E0B37D;
+  transform: translateY(-1px);
+}
+
+.rm-light .rm-btn-primary {
+  background-color: #9E6E36;
+  color: #FCFBF7;
+  border: 1px solid #875C2A;
+}
+
+.rm-light .rm-btn-primary:hover {
+  background-color: #875C2A;
+}
+
+.rm-btn-ghost {
+  background-color: #161412;
+  color: #F6F2EA;
+  border: 1px solid rgba(246, 242, 234, 0.14);
+  transition:
+    border-color 200ms ease,
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.rm-btn-ghost:hover {
+  border-color: rgba(212, 163, 106, 0.5);
+  color: #D4A36A;
+  background-color: rgba(212, 163, 106, 0.12);
+}
+
+.rm-light .rm-btn-ghost {
+  background-color: #FCFBF7;
+  color: #161412;
+  border: 1px solid rgba(22, 20, 18, 0.14);
+}
+
+.rm-light .rm-btn-ghost:hover {
+  border-color: rgba(158, 110, 54, 0.5);
+  color: #9E6E36;
+  background-color: rgba(158, 110, 54, 0.12);
+}

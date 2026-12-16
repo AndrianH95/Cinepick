@@ -1,0 +1,16 @@
+{
+  "name": "Кіноклуб — Cinepick",
+  "short_name": "Кіноклуб",
+  "description": "Редакційний підбір кіно на вечір, рулетка настрою та кімната спільного вибору.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
